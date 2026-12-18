@@ -1,0 +1,32 @@
+#!/usr/bin/perl
+use strict;
+use warnings;
+
+use FindBin;
+use lib "$FindBin::Bin/../../../perl_lib";
+
+use Getopt::Long;
+use EPrints;
+
+my $rebuild = 0;
+my $verbose = 0;
+
+GetOptions(
+	"rebuild" => \$rebuild,
+	"verbose" => \$verbose,
+) or die "Usage: $0 <repository_id> [--rebuild] [--verbose]\n";
+
+my $repoid = shift @ARGV or die "Usage: $0 <repository_id> [--rebuild] [--verbose]\n";
+
+my $ep = EPrints->new();
+my $repo = $ep->repository( $repoid ) or die "Unknown repository: $repoid\n";
+
+my $engine = $repo->plugin( "Teliksandi::EditorAnalytics" )
+	or die "Plugin Teliksandi::EditorAnalytics is not enabled.\n";
+
+$engine->sync_history(
+	rebuild => $rebuild,
+	verbose => $verbose,
+);
+
+$repo->terminate();

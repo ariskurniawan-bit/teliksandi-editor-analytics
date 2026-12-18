@@ -1,0 +1,177 @@
+<?xml version='1.0' encoding='utf-8'?>
+<epm id='http://bazaar.eprints.org/id/epm/teliksandi_editor_analytics' xmlns='http://eprints.org/ep2/data/2.0'>
+  <epmid>teliksandi_editor_analytics</epmid>
+  <uri>http://bazaar.eprints.org/id/epm/teliksandi_editor_analytics</uri>
+  <documents>
+    <document id='http://bazaar.eprints.org/id/document/1'>
+      <docid>1</docid>
+      <rev_number>1</rev_number>
+      <files>
+        <file id='http://bazaar.eprints.org/id/file/1'>
+          <fileid>1</fileid>
+          <datasetid>document</datasetid>
+          <objectid>1</objectid>
+          <filename>epm/teliksandi_editor_analytics/bin/sync_teliksandi_editor_analytics</filename>
+          <mime_type>text/x-perl</mime_type>
+          <hash>176f87ff19e1b37c0c3c80da0e9ed1f9</hash>
+          <hash_type>MD5</hash_type>
+          <filesize>702</filesize>
+          <mtime>2026-12-18 09:22:31</mtime>
+        </file>
+        <file id='http://bazaar.eprints.org/id/file/2'>
+          <fileid>2</fileid>
+          <datasetid>document</datasetid>
+          <objectid>1</objectid>
+          <filename>epm/teliksandi_editor_analytics/cfg/cfg.d/z_teliksandi_editor_analytics.pl</filename>
+          <mime_type>text/x-perl</mime_type>
+          <hash>8d9a332cec8e3e82b600df068f67f5b9</hash>
+          <hash_type>MD5</hash_type>
+          <filesize>963</filesize>
+          <mtime>2026-12-18 09:22:31</mtime>
+        </file>
+        <file id='http://bazaar.eprints.org/id/file/3'>
+          <fileid>3</fileid>
+          <datasetid>document</datasetid>
+          <objectid>1</objectid>
+          <filename>epm/teliksandi_editor_analytics/cfg/lang/en/phrases/zz_teliksandi_editor_analytics.xml</filename>
+          <mime_type>application/xml</mime_type>
+          <hash>887db98ef09ff06cb92870e2190c5d68</hash>
+          <hash_type>MD5</hash_type>
+          <filesize>683</filesize>
+          <mtime>2026-12-18 09:22:31</mtime>
+        </file>
+        <file id='http://bazaar.eprints.org/id/file/4'>
+          <fileid>4</fileid>
+          <datasetid>document</datasetid>
+          <objectid>1</objectid>
+          <filename>epm/teliksandi_editor_analytics/cfg/lang/id/phrases/zz_teliksandi_editor_analytics.xml</filename>
+          <mime_type>application/xml</mime_type>
+          <hash>fdd177ed8be9fadd4953c03ae5ed4fda</hash>
+          <hash_type>MD5</hash_type>
+          <filesize>710</filesize>
+          <mtime>2026-12-18 09:22:31</mtime>
+        </file>
+        <file id='http://bazaar.eprints.org/id/file/5'>
+          <fileid>5</fileid>
+          <datasetid>document</datasetid>
+          <objectid>1</objectid>
+          <filename>epm/teliksandi_editor_analytics/cfg/static/javascript/teliksandi_editor_analytics.js</filename>
+          <mime_type>application/javascript</mime_type>
+          <hash>95c266288575263728f05bb5abe8cff8</hash>
+          <hash_type>MD5</hash_type>
+          <filesize>33812</filesize>
+          <mtime>2026-12-18 09:23:43</mtime>
+        </file>
+        <file id='http://bazaar.eprints.org/id/file/6'>
+          <fileid>6</fileid>
+          <datasetid>document</datasetid>
+          <objectid>1</objectid>
+          <filename>epm/teliksandi_editor_analytics/cfg/static/style/auto/zz_teliksandi_editor_analytics.css</filename>
+          <mime_type>text/css</mime_type>
+          <hash>791ac7947e4c26963b42661021f61648</hash>
+          <hash_type>MD5</hash_type>
+          <filesize>7005</filesize>
+          <mtime>2026-12-18 09:23:43</mtime>
+        </file>
+        <file id='http://bazaar.eprints.org/id/file/7'>
+          <fileid>7</fileid>
+          <datasetid>document</datasetid>
+          <objectid>1</objectid>
+          <filename>epm/teliksandi_editor_analytics/cgi/teliksandi_editor_analytics_data</filename>
+          <mime_type>text/x-perl</mime_type>
+          <hash>9082ab297c62504e39b77509d04c50a1</hash>
+          <hash_type>MD5</hash_type>
+          <filesize>3451</filesize>
+          <mtime>2026-12-18 09:41:42</mtime>
+        </file>
+        <file id='http://bazaar.eprints.org/id/file/8'>
+          <fileid>8</fileid>
+          <datasetid>document</datasetid>
+          <objectid>1</objectid>
+          <filename>plugins/EPrints/Plugin/Screen/Admin/TeliksandiEditorAnalytics.pm</filename>
+          <mime_type>text/x-perl</mime_type>
+          <hash>acc14806ad611410376f7cc4253f596d</hash>
+          <hash_type>MD5</hash_type>
+          <filesize>2208</filesize>
+          <mtime>2026-12-18 09:22:20</mtime>
+        </file>
+        <file id='http://bazaar.eprints.org/id/file/9'>
+          <fileid>9</fileid>
+          <datasetid>document</datasetid>
+          <objectid>1</objectid>
+          <filename>plugins/EPrints/Plugin/Screen/EPMC/TeliksandiEditorAnalytics.pm</filename>
+          <mime_type>text/x-perl</mime_type>
+          <hash>c8d1f0f7bd0d36e3c528558e83606c47</hash>
+          <hash_type>MD5</hash_type>
+          <filesize>1082</filesize>
+          <mtime>2026-12-18 09:22:20</mtime>
+        </file>
+        <file id='http://bazaar.eprints.org/id/file/10'>
+          <fileid>10</fileid>
+          <datasetid>document</datasetid>
+          <objectid>1</objectid>
+          <filename>plugins/EPrints/Plugin/Teliksandi/EditorAnalytics.pm</filename>
+          <mime_type>text/x-perl</mime_type>
+          <hash>1f16c85fc9d96dafb2daca3575813d8c</hash>
+          <hash_type>MD5</hash_type>
+          <filesize>31626</filesize>
+          <mtime>2026-12-18 09:41:49</mtime>
+        </file>
+        <file id='http://bazaar.eprints.org/id/file/11'>
+          <fileid>11</fileid>
+          <datasetid>document</datasetid>
+          <objectid>1</objectid>
+          <filename>static/images/epm/teliksandi_editor_analytics.png</filename>
+          <mime_type>image/png</mime_type>
+          <hash>bb373bd5e858390c3d900c419baee2f7</hash>
+          <hash_type>MD5</hash_type>
+          <filesize>1069</filesize>
+          <mtime>2026-12-18 09:41:57</mtime>
+        </file>
+      </files>
+      <format>other</format>
+      <language>en</language>
+      <security>public</security>
+      <content>install</content>
+    </document>
+    <document id='http://bazaar.eprints.org/id/document/2'>
+      <docid>2</docid>
+      <rev_number>1</rev_number>
+      <files>
+        <file id='http://bazaar.eprints.org/id/file/12'>
+          <fileid>12</fileid>
+          <datasetid>document</datasetid>
+          <objectid>2</objectid>
+          <filename>static/images/epm/teliksandi_editor_analytics.png</filename>
+          <mime_type>image/png</mime_type>
+          <hash>bb373bd5e858390c3d900c419baee2f7</hash>
+          <hash_type>MD5</hash_type>
+          <filesize>1069</filesize>
+          <mtime>2026-12-18 09:41:57</mtime>
+        </file>
+      </files>
+      <mime_type>image/png</mime_type>
+      <format>image</format>
+      <language>en</language>
+      <security>public</security>
+      <main>static/images/epm/teliksandi_editor_analytics.png</main>
+      <content>coverimage</content>
+    </document>
+  </documents>
+  <version>1.0.0</version>
+  <controller>EPMC::TeliksandiEditorAnalytics</controller>
+  <creators>
+    <item>
+      <name>
+        <family>Kurniawan</family>
+        <given>Aris</given>
+      </name>
+      <id>repository@unsoed.ac.id</id>
+    </item>
+  </creators>
+  <datestamp>2026-12-18 09:41:57</datestamp>
+  <title>Teliksandi Editor Analytics</title>
+  <description>Bilingual (English &amp; Bahasa Indonesia) Editor &amp; Subject Mapping Performance Analytics for EPrints 3.3.x. Uses Revision XML Diff (revisions/N.xml vs N-1.xml) to accurately track which subjects each editor added or removed and how many unique items they classified, alongside approvals, returns, metadata edits, date-range/faculty filters, indexed MySQL summary tables, role-based access (Admins see all editors; Editors see their own KPIs), and Excel CSV exports.</description>
+  <home_page>https://github.com/ariskurniawan-bit/teliksandi-editor-analytics</home_page>
+  <icon>images/epm/teliksandi_editor_analytics.png</icon>
+</epm>

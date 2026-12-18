@@ -1,0 +1,118 @@
+use strict;
+use warnings;
+use JSON ();
+use EPrints;
+
+my $session = EPrints::Session->new();
+exit(0) unless defined $session;
+
+my $r = $session->get_request;
+my $user = eval { $session->current_user };
+my $screen = $session->plugin( "Screen::Admin::TeliksandiEditorAnalytics" );
+my $cfg = $session->config( "teliksandi_editor_analytics" ) || {};
+
+my $role = "";
+if( defined $user )
+{
+	my $utype = $user->get_value( "usertype" ) || "";
+	if( $utype eq "admin" || $user->allow( "config/edit/perl" ) )
+	{
+		$role = "admin";
+	}
+	elsif( $utype eq "editor" || $user->allow( "editorial_review" ) )
+	{
+		$role = "editor";
+	}
+}
+
+if( !$cfg->{enabled} || !$role || !$screen || !$screen->can_be_viewed )
+{
+	$r->status( 403 ) if $r;
+	$session->terminate;
+	exit 0;
+}
+
+my $engine = $session->plugin( "Teliksandi::EditorAnalytics" );
+if( !$engine )
+{
+	$r->status( 500 ) if $r;
+	$session->send_http_header( content_type => "application/json; charset=utf-8" );
+	print STDOUT '{"error":"Teliksandi::EditorAnalytics plugin unavailable."}';
+	$session->terminate;
+	exit 0;
+}
+
+my $is_admin = ($role eq "admin") ? 1 : 0;
+my $can_view_all = ($is_admin || $cfg->{editor_can_view_all}) ? 1 : 0;
+my $viewer_uid = int( $user->get_id );
+
+my $mode = $session->param( "mode" ) || "dashboard";
+
+if( $mode eq "sync" )
+{
+	my $method = ($r && $r->method) ? uc($r->method) : ($ENV{REQUEST_METHOD} || "GET");
+	if( !$is_admin || $method ne "POST" )
+	{
+		$r->status( 403 ) if $r;
+		$session->terminate;
+		exit 0;
+	}
+
+	my $rebuild = $session->param( "rebuild" ) ? 1 : 0;
+	my $res = $engine->sync_history( rebuild => $rebuild );
+	$session->send_http_header( content_type => "application/json; charset=utf-8" );
+	$r->headers_out->set( "Cache-Control", "no-store" ) if $r && $r->headers_out;
+	print STDOUT JSON->new->utf8->encode( $res );
+	$session->terminate;
+	exit 0;
+}
+
+my $req_uid = $session->param( "userid" ) || "";
+my $req_role = $session->param( "role" ) || "";
+if( !$can_view_all )
+{
+	$req_uid = "$viewer_uid";
+	$req_role = "";
+}
+
+my %qparams = (
+	userid      => $req_uid,
+	role        => $req_role,
+	date_from   => ($session->param( "date_from" ) || ""),
+	date_to     => ($session->param( "date_to" ) || ""),
+	division    => ($session->param( "division" ) || ""),
+	change_type => ($session->param( "change_type" ) || "added_or_fallback"),
+	subject_q   => ($session->param( "subject_q" ) || ""),
+	action_type => ($session->param( "action_type" ) || "subject_edit"),
+	page        => ($session->param( "page" ) || 1),
+	is_admin    => $can_view_all,
+	viewer_uid  => $viewer_uid,
+);
+
+if( $mode eq "export" )
+{
+	my $report = $session->param( "report" ) || "subjects";
+	$report = "subjects" unless $report =~ /^(editors|subjects|items)$/;
+	my $csv = $engine->export_csv( %qparams, report => $report );
+	my $fname = "teliksandi_editor_analytics_${report}.csv";
+	$session->send_http_header( content_type => "text/csv; charset=utf-8" );
+	if( $r && $r->headers_out )
+	{
+		$r->headers_out->set( "Content-Disposition", "attachment; filename=\"$fname\"" );
+		$r->headers_out->set( "Cache-Control", "no-store" );
+	}
+	binmode( STDOUT, ":encoding(UTF-8)" );
+	print STDOUT $csv;
+	$session->terminate;
+	exit 0;
+}
+
+my $data = $engine->query_dashboard( %qparams );
+$session->send_http_header( content_type => "application/json; charset=utf-8" );
+if( $r && $r->headers_out )
+{
+	$r->headers_out->set( "Cache-Control", "no-store" );
+}
+print STDOUT JSON->new->utf8->encode( $data );
+$session->terminate;
+exit 0;
